@@ -1,0 +1,25 @@
+{
+  "name": "orvanta",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @orvanta/web dev",
+    "build:web": "pnpm --filter @orvanta/web build",
+    "preview:web": "pnpm --filter @orvanta/web preview",
+    "dev": "pnpm dev:web",
+    "build": "pnpm build:web",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "^5.9.3"
+    }
+  }
+}

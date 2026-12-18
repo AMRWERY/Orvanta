@@ -1,0 +1,12 @@
+{
+  // In shared packages "~" is the PACKAGE root (so "~/types/x" -> <package>/types/x).
+  // Vue's SFC compiler reads this to resolve imported prop types; type imports are erased at runtime.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "baseUrl": ".",
+    "paths": { "~/*": ["./*"] }
+  }
+}

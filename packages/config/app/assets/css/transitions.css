@@ -1,0 +1,158 @@
+/*
+ * ALL transition / animation styles live in this file (project rule - see CLAUDE.md).
+ * Imported by tailwind.css so the @utility rules below are part of the same Tailwind build.
+ *
+ *  1. Motion utilities (durations from docs/design/ANIMATIONS.md)
+ *  2. View transitions: theme (circle reveal) + locale (wipe)
+ *  3. Nuxt page + layout transitions (<NuxtPage> / <NuxtLayout>)
+ *  4. Component transitions (Vue <Transition> classes)
+ *  5. prefers-reduced-motion
+ */
+
+/* 1. Motion utilities - durations from docs/design/ANIMATIONS.md */
+@utility transition-hover {
+  transition: all 150ms var(--ease-standard);
+}
+
+@utility transition-dropdown {
+  transition: all 180ms var(--ease-standard);
+}
+
+@utility transition-card {
+  transition: all 200ms var(--ease-standard);
+}
+
+@utility transition-dialog {
+  transition: all 220ms var(--ease-standard);
+}
+
+@utility transition-sidebar {
+  transition: all 250ms var(--ease-standard);
+}
+
+/* 2. View transitions (document.startViewTransition via withViewTransition) */
+/* Default: crossfade of the whole page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-standard);
+}
+
+/* THEME switch (colour values are in theme.css): a circle grows from the screen centre and reveals the new theme.
+   The circle itself is animated from JS (withViewTransition); here the snapshots just stack. */
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vt="theme"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-vt="theme"]::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* LOCALE: a wipe reveals the new language from the side it reads from (ar: right edge, en: left edge).
+   The old page stays underneath and dims slightly while the new one is uncovered. */
+html[data-vt="locale"]::view-transition-old(root),
+html[data-vt="locale"]::view-transition-new(root) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+html[data-vt="locale"]::view-transition-old(root) {
+  z-index: 1;
+  animation-name: vt-locale-dim;
+}
+
+html[data-vt="locale"]::view-transition-new(root) {
+  z-index: 2;
+}
+
+html[data-vt="locale"][data-vt-to="ar"]::view-transition-new(root) {
+  animation-name: vt-wipe-from-right;
+}
+
+html[data-vt="locale"][data-vt-to="en"]::view-transition-new(root) {
+  animation-name: vt-wipe-from-left;
+}
+
+@keyframes vt-wipe-from-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vt-wipe-from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes vt-locale-dim {
+  to {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+}
+
+/* 3. Page + layout transitions (set via app.pageTransition / app.layoutTransition in the config layer) */
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.4s;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  filter: blur(1rem);
+}
+
+.layout-enter-active,
+.layout-leave-active {
+  transition: all 0.4s;
+}
+
+.layout-enter-from,
+.layout-leave-to {
+  filter: grayscale(1);
+}
+
+/* 4. Component transitions */
+/* VLocaleToggle: the glyph rolls out and the new one rolls in */
+.glyph-enter-active,
+.glyph-leave-active {
+  transition:
+    transform 220ms var(--ease-standard),
+    opacity 220ms var(--ease-standard);
+}
+
+.glyph-leave-to {
+  transform: translateY(-120%) rotate(-20deg);
+  opacity: 0;
+}
+
+.glyph-enter-from {
+  transform: translateY(120%) rotate(20deg);
+  opacity: 0;
+}
+
+/* 5. Reduced motion: every transition/animation above collapses to an instant change */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

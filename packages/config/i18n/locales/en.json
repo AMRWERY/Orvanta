@@ -1,0 +1,7 @@
+{
+  "seo": { "defaultDescription": "Orvanta is a modular, multi-tenant ERP platform: finance, sales, procurement, inventory and HR in one place." },
+  "app": { "name": "Orvanta", "tagline": "One platform. Every operation." },
+  "common": { "language": "Language", "theme": "Theme", "save": "Save", "cancel": "Cancel", "search": "Search…" },
+  "theme": { "light": "Light", "dark": "Dark", "system": "System" },
+  "nav": { "dashboard": "Dashboard", "crm": "CRM", "sales": "Sales", "procurement": "Procurement", "inventory": "Inventory", "finance": "Finance", "hr": "HR", "settings": "Settings" }
+}

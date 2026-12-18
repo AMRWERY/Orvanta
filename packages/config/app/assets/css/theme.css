@@ -1,0 +1,122 @@
+/*
+ * ALL theme styles live in this file (project rule - see CLAUDE.md): design tokens, light/dark values,
+ * the `dark` variant. Imported by tailwind.css so the @theme block is part of the same Tailwind build.
+ * Palette + page backdrop are ported from the Personal Portfolio project (Editorial Daylight / Midnight Editorial).
+ * Components use semantic tokens only (bg-surface, text-fg-muted, border-border, bg-primary ...).
+ * (The animated light<->dark switch itself is a view transition and lives in transitions.css.)
+ */
+
+/* Theme is driven by a `.dark` class on <html> (Light / Dark / System - see useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Orvanta design tokens. Components consume ONLY the semantic tokens below - never raw hex or raw palette colours. */
+@theme {
+  --font-sans:
+    "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic:
+    "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* semantic colours -> bg-surface, text-fg-muted, border-border, bg-primary ... */
+  --color-background: var(--c-background);
+  --color-sidebar: var(--c-surface);
+  --color-surface: var(--c-surface);
+  --color-elevated: var(--c-elevated);
+  --color-fg: var(--c-text-primary);
+  --color-fg-secondary: var(--c-text-secondary);
+  --color-fg-muted: var(--c-text-muted);
+  --color-border: var(--c-border);
+  --color-primary: var(--c-accent-ink);
+  --color-primary-fg: var(--c-on-accent);
+  --color-accent: #56b4f8;
+  --color-hover: var(--c-hover);
+  --color-selected: var(--c-accent-soft);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+  --color-info: var(--c-info);
+  --color-neutral: var(--color-slate-500);
+
+  /* type scale */
+  --text-display: 36px;
+  --text-page-title: 28px;
+  --text-section: 20px;
+  --text-card-title: 16px;
+  --text-body: 14px;
+  --text-label: 13px;
+  --text-caption: 12px;
+
+  /* shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-dialog: 24px;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.1);
+
+  /* layout metrics */
+  --spacing-sidebar: 260px;
+  --spacing-sidebar-collapsed: 76px;
+  --spacing-topbar: 68px;
+  --container-content: 1600px;
+
+  /* breakpoints: mobile <640, tablet 640, desktop 1024, large 1440 */
+  --breakpoint-xl: 1440px;
+
+  /* motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* LIGHT - Editorial Daylight: soft neutral grey, translucent white glass, blue ink accent */
+:root {
+  --c-background: #f4f4f5;
+  --c-surface: rgb(255 255 255 / 0.55);
+  --c-elevated: rgb(234 234 237 / 0.7);
+  --c-border: #d9d9de;
+  --c-text-primary: #2a2420;
+  --c-text-secondary: #5c524a;
+  --c-text-muted: #7d7068;
+  --c-accent-ink: #0d68b2;
+  --c-accent-soft: #e6f4fe;
+  --c-on-accent: #ffffff;
+  --c-hover: rgb(20 20 25 / 0.05);
+  --c-warning: #9a6309;
+  --c-success: #1c7c54;
+  --c-danger: #b42318;
+  --c-info: #0d68b2;
+  --grid-dot: rgb(20 20 25 / 0.08);
+  /* Page backdrop: soft neutral grey gradient with a faint highlight */
+  --page-gradient:
+    radial-gradient(60rem 40rem at 90% -10%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, #f6f6f7 0%, #ececee 55%, #f1f1f3 100%);
+  color-scheme: light;
+}
+
+/* DARK - Midnight Editorial: deep navy glass, hairline borders, steel-blue light */
+.dark {
+  --c-background: #02050c;
+  --c-surface: rgb(255 255 255 / 0.035);
+  --c-elevated: rgb(255 255 255 / 0.06);
+  --c-border: rgb(255 255 255 / 0.1);
+  --c-text-primary: #f3ece4;
+  --c-text-secondary: #b8ab9d;
+  --c-text-muted: #8a7f74;
+  --c-accent-ink: #6bb8ee;
+  --c-accent-soft: rgb(40 120 190 / 0.2);
+  --c-on-accent: #081524;
+  --c-hover: rgb(255 255 255 / 0.06);
+  --c-warning: #e8b45d;
+  --c-success: #48b987;
+  --c-danger: #f4736a;
+  --c-info: #6bb8ee;
+  --grid-dot: rgb(243 246 250 / 0.07);
+  --page-gradient:
+    radial-gradient(48rem 34rem at 88% -8%, rgb(70 140 215 / 0.28), transparent 62%),
+    radial-gradient(40rem 30rem at 8% 100%, rgb(20 70 140 / 0.18), transparent 65%),
+    linear-gradient(180deg, #02050c 0%, #040a16 60%, #030812 100%);
+  color-scheme: dark;
+}

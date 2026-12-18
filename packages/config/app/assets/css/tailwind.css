@@ -1,0 +1,69 @@
+/* source(): scan the whole monorepo (apps + packages) from the repo root so classes used only in shared layers (packages/ui) are generated in dev AND build. node_modules/.gitignore are skipped automatically. */
+@import "tailwindcss" source("../../../../../");
+@plugin "tailwindcss-rtl";
+
+@import "./theme.css"; /* tokens: colours, light/dark, type scale, radii, shadows, layout metrics */
+@import "./transitions.css"; /* every transition / animation / view-transition style lives there */
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+
+  /* Page backdrop (ported from the portfolio): gradient on <html>, fine dot grid fading toward the edges */
+  html {
+    background-color: var(--c-background);
+    background-image: var(--page-gradient);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
+  }
+
+  body {
+    color: var(--c-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Arabic: Plex Arabic first, looser line-height (never tight in Arabic) */
+  html[lang^="ar"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.75;
+  }
+
+  /* Arabic RTL: no letter-spacing so glyphs stay connected */
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  /* Tailwind v4 preflight resets buttons to the default cursor: restore the pointer on every enabled button */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent-ink);
+    outline-offset: 2px;
+  }
+
+  /* Mixed-direction content (SKUs, emails, phones, IDs) stays readable */
+  .ltr-isolate {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

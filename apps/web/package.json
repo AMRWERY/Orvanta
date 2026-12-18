@@ -1,0 +1,21 @@
+{
+  "name": "@orvanta/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@orvanta/config": "workspace:*",
+    "nuxt": "latest",
+    "vue": "latest",
+    "vue-router": "latest",
+    "@orvanta/ui": "workspace:*"
+  }
+}
