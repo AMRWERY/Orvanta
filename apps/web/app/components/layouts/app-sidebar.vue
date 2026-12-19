@@ -31,7 +31,7 @@
 
     <!-- Organization -->
     <div class="shrink-0 border-b border-border p-3">
-      <OrgSwitcher :org="org" :collapsed="collapsed" />
+      <org-switcher :org="org" :collapsed="collapsed" />
     </div>
 
     <!-- Navigation -->

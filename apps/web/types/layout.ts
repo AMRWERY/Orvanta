@@ -25,12 +25,6 @@ export interface UserSummary {
   initials: string;
 }
 
-export interface BreadcrumbItem {
-  label: string;
-  /** Unprefixed path; omit for the current (last) crumb. */
-  to?: string;
-}
-
 export interface AppSidebarProps {
   org: OrgSummary;
   collapsed: boolean;
@@ -45,8 +39,4 @@ export interface AppTopbarProps {
 export interface OrgSwitcherProps {
   org: OrgSummary;
   collapsed: boolean;
-}
-
-export interface BreadcrumbProps {
-  items: BreadcrumbItem[];
 }

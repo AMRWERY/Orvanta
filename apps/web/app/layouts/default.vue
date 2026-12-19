@@ -46,10 +46,10 @@ watch(
 // Placeholder tenant/user until auth + tenant data exist.
 const org: OrgSummary = {
   name: "Al-Futtaim Trading",
-  initials: "AF",
+  initials: "AM",
   plan: "Enterprise",
   branches: 4,
 };
 
-const user: UserSummary = { initials: "TM" };
+const user: UserSummary = { initials: "AM" };
 </script>

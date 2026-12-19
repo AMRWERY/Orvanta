@@ -21,11 +21,13 @@
       <Icon name="lucide:panel-left" class="size-5 rtl:-scale-x-100" />
     </VButton>
 
-    <Breadcrumb :items="breadcrumbs" />
+    <VBreadcrumb :items="breadcrumbs" />
 
     <div class="ms-auto flex items-center gap-3">
       <VThemeToggle />
+
       <VLocaleToggle />
+
       <VAvatar :initials="user.initials" :title="t('layout.account')" />
     </div>
   </header>
@@ -38,5 +40,6 @@ const { t } = useI18n();
 const { breadcrumbs } = useBreadcrumbs();
 
 defineProps<AppTopbarProps>();
+
 const emit = defineEmits(["openMenu", "toggleSidebar"]);
 </script>

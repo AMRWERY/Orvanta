@@ -1,10 +1,10 @@
-import type { BreadcrumbItem } from "~~/types/layout";
+import type { VBreadcrumbItem } from "@orvanta/ui/types/breadcrumb";
 
 /** Breadcrumb trail shown in the topbar. Pages call `setBreadcrumbs([...])`; it resets on every navigation. */
 export const useBreadcrumbs = () => {
-  const breadcrumbs = useState<BreadcrumbItem[]>("breadcrumbs", () => []);
+  const breadcrumbs = useState<VBreadcrumbItem[]>("breadcrumbs", () => []);
 
-  const setBreadcrumbs = (items: BreadcrumbItem[]) => {
+  const setBreadcrumbs = (items: VBreadcrumbItem[]) => {
     breadcrumbs.value = items;
   };
 
