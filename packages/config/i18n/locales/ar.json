@@ -1,7 +1,46 @@
 {
-  "seo": { "defaultDescription": "أورفانتا منصة ERP معيارية متعددة المستأجرين: المالية والمبيعات والمشتريات والمخزون والموارد البشرية في مكان واحد." },
-  "app": { "name": "أورفانتا", "tagline": "منصة واحدة. كل العمليات." },
-  "common": { "language": "اللغة", "theme": "المظهر", "save": "حفظ", "cancel": "إلغاء", "search": "بحث…" },
+  "seo": {
+    "defaultDescription": "أورفانتا منصة ERP معيارية متعددة المستأجرين: المالية والمبيعات والمشتريات والمخزون والموارد البشرية في مكان واحد."
+  },
+  "app": { "name": "أورفانتا", "tagline": "منصة واحدة. كل عملية." },
+  "common": {
+    "language": "اللغة",
+    "theme": "المظهر",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "search": "بحث…"
+  },
   "theme": { "light": "فاتح", "dark": "داكن", "system": "النظام" },
-  "nav": { "dashboard": "لوحة التحكم", "crm": "إدارة العملاء", "sales": "المبيعات", "procurement": "المشتريات", "inventory": "المخزون", "finance": "المالية", "hr": "الموارد البشرية", "settings": "الإعدادات" }
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "crm": "إدارة علاقات العملاء",
+    "sales": "المبيعات",
+    "procurement": "المشتريات",
+    "inventory": "المخزون",
+    "finance": "المالية",
+    "hr": "الموارد البشرية",
+    "settings": "الإعدادات",
+    "groups": {
+      "overview": "نظرة عامة",
+      "operations": "العمليات",
+      "finance": "المالية"
+    },
+    "pendingApprovals": "الموافقات المعلقة",
+    "salesInvoices": "المبيعات والفواتير",
+    "purchasing": "الشراء",
+    "journalEntries": "قيود اليومية",
+    "financialReports": "التقارير المالية"
+  },
+  "layout": {
+    "toggleSidebar": "تبديل الشريط الجانبي",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "mainNavigation": "التنقل الرئيسي",
+    "breadcrumb": "مسار التنقل",
+    "switchOrganization": "تبديل المؤسسة",
+    "orgMeta": "{plan} • {branches} فروع",
+    "account": "الحساب",
+    "logout": "تسجيل الخروج",
+    "pendingCount": "{count} قيد الانتظار"
+  }
 }

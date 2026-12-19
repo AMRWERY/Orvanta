@@ -6,7 +6,7 @@ export type VButtonVariant =
   | "bare"
   | "danger";
 
-export type VButtonSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
+export type VButtonSize = "sm" | "md" | "lg" | "icon" | "icon-sm" | "none";
 
 export interface VButtonProps {
   variant?: VButtonVariant;

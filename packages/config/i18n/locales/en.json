@@ -1,7 +1,46 @@
 {
-  "seo": { "defaultDescription": "Orvanta is a modular, multi-tenant ERP platform: finance, sales, procurement, inventory and HR in one place." },
+  "seo": {
+    "defaultDescription": "Orvanta is a modular, multi-tenant ERP platform: finance, sales, procurement, inventory and HR in one place."
+  },
   "app": { "name": "Orvanta", "tagline": "One platform. Every operation." },
-  "common": { "language": "Language", "theme": "Theme", "save": "Save", "cancel": "Cancel", "search": "Search…" },
+  "common": {
+    "language": "Language",
+    "theme": "Theme",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search…"
+  },
   "theme": { "light": "Light", "dark": "Dark", "system": "System" },
-  "nav": { "dashboard": "Dashboard", "crm": "CRM", "sales": "Sales", "procurement": "Procurement", "inventory": "Inventory", "finance": "Finance", "hr": "HR", "settings": "Settings" }
+  "nav": {
+    "dashboard": "Dashboard",
+    "crm": "CRM",
+    "sales": "Sales",
+    "procurement": "Procurement",
+    "finance": "Finance",
+    "hr": "HR",
+    "settings": "Settings",
+    "groups": {
+      "overview": "Overview",
+      "operations": "Operations",
+      "finance": "Finance"
+    },
+    "pendingApprovals": "Pending Approvals",
+    "inventory": "Inventory",
+    "salesInvoices": "Sales & Invoices",
+    "purchasing": "Purchasing",
+    "journalEntries": "Journal Entries",
+    "financialReports": "Financial Reports"
+  },
+  "layout": {
+    "toggleSidebar": "Toggle sidebar",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNavigation": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "switchOrganization": "Switch organization",
+    "orgMeta": "{plan} • {branches} Branches",
+    "account": "Account",
+    "logout": "Log out",
+    "pendingCount": "{count} pending"
+  }
 }

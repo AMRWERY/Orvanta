@@ -49,6 +49,7 @@ const sizes = {
   lg: "h-11 px-6 text-body",
   icon: "size-9 justify-center",
   "icon-sm": "size-[1.875rem] justify-center",
+  none: "",
 };
 
 const classes = computed(() => [
