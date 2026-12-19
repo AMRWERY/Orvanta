@@ -48,7 +48,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { VBreadcrumbProps } from "~/types/breadcrumb";
+import type { VBreadcrumbProps } from "~/types/VBreadcrumb";
 
 const { t } = useI18n();
 

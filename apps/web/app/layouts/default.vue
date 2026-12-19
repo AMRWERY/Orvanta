@@ -1,12 +1,14 @@
 <template>
   <div class="min-h-screen">
     <!-- Mobile drawer backdrop -->
-    <div
-      v-if="mobileOpen"
-      class="fixed inset-0 z-30 bg-fg/40 lg:hidden"
-      aria-hidden="true"
-      @click="mobileOpen = false"
-    />
+    <Transition name="fade">
+      <div
+        v-if="mobileOpen"
+        class="fixed inset-0 z-30 bg-fg/40 lg:hidden"
+        aria-hidden="true"
+        @click="mobileOpen = false"
+      />
+    </Transition>
 
     <app-sidebar
       :org="org"
@@ -32,7 +34,12 @@
 <script lang="ts" setup>
 import type { OrgSummary, UserSummary } from "~~/types/layout";
 
-const collapsed = useLocalStorage("orvanta_sidebar_collapsed", false);
+// Cookie (not localStorage) so the server renders the same collapsed state as the client: no hydration mismatch or flash.
+const collapsed = useCookie<boolean>("orvanta_sidebar_collapsed", {
+  default: () => false,
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: "lax",
+});
 const mobileOpen = ref(false);
 
 // Close the mobile drawer after every navigation.

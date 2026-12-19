@@ -28,7 +28,7 @@
 
       <VLocaleToggle />
 
-      <VAvatar :initials="user.initials" :title="t('layout.account')" />
+      <!-- <VAvatar :initials="user.initials" :title="t('layout.account')" /> -->
     </div>
   </header>
 </template>

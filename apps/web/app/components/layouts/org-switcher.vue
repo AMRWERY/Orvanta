@@ -3,13 +3,13 @@
     variant="outline"
     size="none"
     class="w-full justify-between gap-3 px-2.5 py-2 text-start"
-    :class="collapsed ? 'lg:justify-center lg:px-0' : ''"
+    :class="collapsed ? 'lg:justify-center lg:gap-0 lg:px-0' : ''"
     :aria-label="t('layout.switchOrganization')"
     :title="org.name"
   >
-    <span class="flex min-w-0 items-center gap-2.5">
+    <span class="transition-sidebar flex min-w-0 items-center gap-2.5" :class="collapsed ? 'lg:gap-0' : ''">
       <VAvatar :initials="org.initials" shape="square" tone="solid" size="sm" />
-      <span class="min-w-0" :class="collapsed ? 'lg:hidden' : ''">
+      <span class="sidebar-fade min-w-0" :class="collapsed ? 'lg:sidebar-hide' : ''">
         <span class="block truncate text-body leading-tight font-semibold text-fg">
           {{ org.name }}
         </span>
@@ -20,8 +20,8 @@
     </span>
     <Icon
       name="lucide:chevrons-up-down"
-      class="size-4 shrink-0 text-fg-muted"
-      :class="collapsed ? 'lg:hidden' : ''"
+      class="sidebar-fade size-4 shrink-0 text-fg-muted"
+      :class="collapsed ? 'lg:sidebar-hide' : ''"
     />
   </VButton>
 </template>

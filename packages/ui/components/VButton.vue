@@ -26,7 +26,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { VButtonProps } from "~/types/button";
+import type { VButtonProps } from "~/types/VButton";
 
 const props = withDefaults(defineProps<VButtonProps>(), {
   variant: "primary",

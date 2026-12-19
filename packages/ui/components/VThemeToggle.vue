@@ -34,7 +34,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ThemeOption } from "~/types/theme-toggle";
+import type { ThemeOption } from "~/types/VThemeToggle";
 
 const { t } = useI18n();
 const { mode, setMode } = useTheme();

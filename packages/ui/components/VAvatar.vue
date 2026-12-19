@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { VAvatarProps } from "~/types/avatar";
+import type { VAvatarProps } from "~/types/VAvatar";
 
 withDefaults(defineProps<VAvatarProps>(), {
   size: "md",

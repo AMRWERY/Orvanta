@@ -145,6 +145,45 @@ html[data-vt="locale"][data-vt-to="en"]::view-transition-new(root) {
   opacity: 0;
 }
 
+/* Sidebar collapse: labels/badges/logo fade and shrink instead of snapping (use with the lg: variant on desktop).
+   sidebar-fade = the animatable base; sidebar-hide = collapsed state; sidebar-show = revealed state of a hidden-by-default item. */
+@utility sidebar-fade {
+  max-width: 20rem;
+  max-height: 3rem;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    opacity 200ms var(--ease-standard),
+    max-width 250ms var(--ease-standard),
+    max-height 250ms var(--ease-standard),
+    padding 250ms var(--ease-standard);
+}
+
+@utility sidebar-hide {
+  opacity: 0;
+  max-width: 0;
+  max-height: 0;
+  padding-block: 0;
+  pointer-events: none;
+}
+
+@utility sidebar-show {
+  opacity: 1;
+  max-width: 2rem;
+  max-height: 2rem;
+}
+
+/* Mobile drawer backdrop */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 250ms var(--ease-standard);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 /* 5. Reduced motion: every transition/animation above collapses to an instant change */
 @media (prefers-reduced-motion: reduce) {
   *,

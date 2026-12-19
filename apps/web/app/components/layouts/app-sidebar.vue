@@ -11,12 +11,12 @@
       class="flex h-topbar shrink-0 items-center justify-between border-b border-border px-5"
       :class="collapsed ? 'lg:justify-center lg:px-0' : ''"
     >
-      <VLogo :class="collapsed ? 'lg:hidden' : ''" />
+      <VLogo class="sidebar-fade" :class="collapsed ? 'lg:sidebar-hide' : ''" />
       <img
         src="/favicon.ico"
         alt=""
-        class="hidden size-8"
-        :class="collapsed ? 'lg:block' : ''"
+        class="sidebar-fade sidebar-hide hidden size-8 lg:block"
+        :class="collapsed ? 'lg:sidebar-show' : ''"
       />
       <VButton
         variant="ghost"
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Organization -->
-    <div class="shrink-0 border-b border-border p-3">
+    <div class="shrink-0 overflow-hidden border-b border-border p-3">
       <org-switcher :org="org" :collapsed="collapsed" />
     </div>
 
@@ -41,15 +41,15 @@
     >
       <div v-for="(group, gi) in navGroups" :key="group.key" class="mb-3">
         <p
-          class="px-2 pb-1.5 text-caption font-medium tracking-wider text-fg-muted uppercase"
-          :class="collapsed ? 'lg:hidden' : ''"
+          class="sidebar-fade px-2 pb-1.5 text-caption font-medium tracking-wider text-fg-muted uppercase"
+          :class="collapsed ? 'lg:sidebar-hide' : ''"
         >
           {{ t(`nav.groups.${group.key}`) }}
         </p>
         <hr
           v-if="gi > 0"
-          class="mx-2 mb-2 hidden border-border"
-          :class="collapsed ? 'lg:block' : ''"
+          class="transition-sidebar mx-2 border-border"
+          :class="collapsed ? 'mb-2 border-t opacity-100' : 'mb-0 border-t-0 opacity-0'"
         />
         <ul class="space-y-1">
           <li v-for="item in group.items" :key="item.key">
@@ -62,27 +62,27 @@
                 isActive(item)
                   ? 'bg-selected text-primary'
                   : 'text-fg-secondary hover:bg-hover hover:text-fg',
-                collapsed ? 'lg:justify-center lg:px-0' : '',
+                collapsed ? 'lg:justify-center lg:gap-0 lg:px-0' : '',
               ]"
               @click="emit('close')"
             >
               <Icon :name="item.icon" class="size-5 shrink-0" />
-              <span class="flex-1" :class="collapsed ? 'lg:hidden' : ''">
+              <span class="sidebar-fade flex-1" :class="collapsed ? 'lg:sidebar-hide' : ''">
                 {{ t(`nav.${item.key}`) }}
               </span>
               <template v-if="item.badge">
                 <span
-                  class="tabular inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-caption font-semibold text-primary-fg"
-                  :class="collapsed ? 'lg:hidden' : ''"
+                  class="sidebar-fade tabular inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-caption font-semibold text-primary-fg"
+                  :class="collapsed ? 'lg:sidebar-hide lg:min-w-0 lg:px-0' : ''"
                   :aria-label="t('layout.pendingCount', { count: item.badge })"
                 >
                   {{ item.badge }}
                 </span>
                 <!-- collapsed rail: just a dot -->
                 <span
-                  v-if="collapsed"
                   aria-hidden="true"
-                  class="absolute end-2 top-2 hidden size-2 rounded-full bg-primary lg:block"
+                  class="transition-sidebar absolute end-2 top-2 hidden size-2 rounded-full bg-primary lg:block"
+                  :class="collapsed ? 'opacity-100' : 'opacity-0'"
                 />
               </template>
             </nuxt-link-locale>
@@ -97,13 +97,13 @@
         variant="ghost"
         size="none"
         class="w-full justify-start gap-3 px-3 py-2 font-medium hover:text-danger"
-        :class="collapsed ? 'lg:justify-center lg:px-0' : ''"
+        :class="collapsed ? 'lg:justify-center lg:gap-0 lg:px-0' : ''"
         :title="collapsed ? t('layout.logout') : undefined"
         :aria-label="t('layout.logout')"
         @click="emit('logout')"
       >
         <Icon name="lucide:log-out" class="size-5 shrink-0 rtl:-scale-x-100" />
-        <span :class="collapsed ? 'lg:hidden' : ''">{{ t("layout.logout") }}</span>
+        <span class="sidebar-fade" :class="collapsed ? 'lg:sidebar-hide' : ''">{{ t("layout.logout") }}</span>
       </VButton>
     </div>
   </aside>
