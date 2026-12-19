@@ -74,7 +74,7 @@ export default defineNuxtConfig({
   icon: { serverBundle: "remote" },
   app: {
     head: {
-      link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
       meta: [{ name: "theme-color", content: "#6366F1" }],
     },
   },

@@ -6,7 +6,7 @@
       :class="collapsed ? 'w-sidebar-collapsed' : 'w-sidebar'"
     >
       <div class="flex h-topbar items-center gap-3 px-5">
-        <VLogo :wordmark="!collapsed" />
+        <VLogo />
       </div>
       <nav class="space-y-1 px-3 py-2">
         <nuxt-link-locale
