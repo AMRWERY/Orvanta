@@ -29,7 +29,11 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: "Inter", provider: "google", weights: [400, 500, 600, 700] },
-      { name: "IBM Plex Sans Arabic", provider: "google", weights: [400, 500, 600, 700] },
+      {
+        name: "IBM Plex Sans Arabic",
+        provider: "google",
+        weights: [400, 500, 600, 700],
+      },
     ],
   },
 
@@ -42,8 +46,20 @@ export default defineNuxtConfig({
     baseUrl: process.env.NUXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
     defaultLocale: "en",
     locales: [
-      { code: "en", language: "en-US", name: "English", dir: "ltr", files: ["en.json"] },
-      { code: "ar", language: "ar-EG", name: "العربية", dir: "rtl", files: ["ar.json"] },
+      {
+        code: "en",
+        language: "en-US",
+        name: "English",
+        dir: "ltr",
+        files: ["en.json"],
+      },
+      {
+        code: "ar",
+        language: "ar-EG",
+        name: "العربية",
+        dir: "rtl",
+        files: ["ar.json"],
+      },
     ],
     detectBrowserLanguage: {
       useCookie: true,
@@ -53,14 +69,13 @@ export default defineNuxtConfig({
     },
   },
 
+  veeValidate: { autoImports: true },
+
+  icon: { serverBundle: "remote" },
   app: {
     head: {
       link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
       meta: [{ name: "theme-color", content: "#6366F1" }],
     },
   },
-
-  veeValidate: { autoImports: true },
-
-  icon: { serverBundle: "remote" },
 });
